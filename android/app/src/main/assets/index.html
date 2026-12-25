@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="te"><head><meta charset="utf-8">
+<title>తెలుగు అనువాదం</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+:root{color-scheme:light dark;--bg:#f9bf1e;--ink:#430b1c;--card:#fffdf6;--out:#7d1230;--soft:#ffe08a;--focus:#00707a}
+@media(prefers-color-scheme:dark){:root{--bg:#3a0c1a;--ink:#ffe9c2;--card:#52152a;--out:#8e1a3b;--soft:#64203a;--focus:#6fe0e0}}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Anek Telugu","Anek Devanagari","Noto Sans Telugu","Noto Sans Devanagari",sans-serif;overflow-x:clip}
+header,main{display:block;max-width:1080px;margin:auto;padding:16px}
+header{display:flex;align-items:center;gap:12px;padding-bottom:0}
+h1{font-size:clamp(30px,7vw,44px);line-height:1.15;font-weight:800;margin:0;flex:1}
+h2{font-size:22px;margin:32px 0 10px;line-height:1.2}
+button,textarea{font:inherit;color:inherit}
+button{min-height:44px;border:0;border-radius:12px;padding:8px 16px;background:var(--soft);font-weight:600;cursor:pointer}
+button:disabled{opacity:.5;cursor:default}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+.dir{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;background:var(--soft);border-radius:16px;padding:6px;margin-bottom:12px}
+.dir button{background:none}.dir [aria-pressed=true]{background:var(--out);color:#fff}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-radius:20px;overflow:hidden}
+.pair section{display:flex;flex-direction:column;padding:18px;min-height:300px}
+.src{background:var(--card)}.res{background:var(--out);color:#fff}
+.lab{font-weight:600}
+textarea{flex:1;width:100%;min-height:130px;border:0;background:none;resize:none;font-size:20px;padding:6px 0;border-radius:6px}
+textarea::placeholder{color:inherit;opacity:.65}
+#out{flex:1;font-size:24px;line-height:1.5;white-space:pre-wrap;overflow-wrap:anywhere;padding:6px 0}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+#go{background:var(--out);color:#fff;flex:1;min-width:140px}
+.res button{background:#ffffff26;color:#fff}.res :focus-visible{outline-color:#fff}
+#msg{margin:10px 0 0;font-weight:600;min-height:1.6em}
+ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:8px}
+li button{width:100%;height:100%;text-align:start;padding:12px 16px;overflow-wrap:anywhere}
+li b{display:block;font-size:19px}li span{display:block;font-weight:400}
+.hh{display:flex;justify-content:space-between;align-items:end;gap:12px;margin:32px 0 10px}.hh h2{margin:0}
+@media(max-width:640px){.pair{grid-template-columns:minmax(0,1fr)}.pair section{min-height:0;padding:16px}#out{min-height:110px}}
+</style></head><body>
+<header><h1>తెలుగు అనువాదం</h1></header>
+<main>
+<div class="dir" role="group" aria-label="ఏ భాష నుండి">
+<button id="d-en" data-d="en">English → తెలుగు</button><button id="d-hi" data-d="hi">हिन्दी → తెలుగు</button></div>
+<div class="pair">
+<section class="src"><label class="lab" for="src" id="srclab"></label>
+<textarea id="src" maxlength="5000"></textarea>
+<div class="row"><button id="go">అనువదించు</button><button id="mic">మాట్లాడండి</button><button id="clear">తుడిచేయి</button></div></section>
+<section class="res"><div class="lab">తెలుగు</div><div id="out" lang="te" aria-live="polite"></div>
+<div class="row"><button id="copy">కాపీ</button><button id="say">వినండి</button></div></section>
+</div>
+<p id="msg" role="status"></p>
+<h2>రోజూ వాడే మాటలు</h2><ul id="phr"></ul>
+<div id="hist" hidden><div class="hh"><h2>ఇటీవలి అనువాదాలు</h2><button id="wipe">అన్నీ తొలగించు</button></div><ul id="hl"></ul></div>
+</main>
+<script>
+{
+const $=i=>document.getElementById(i),KEY='te-translator-v1';
+const L={en:{n:'English',p:'Type or paste English here'},hi:{n:'हिन्दी',p:'यहाँ हिन्दी में लिखें'}};
+const P={en:[['How are you?','మీరు ఎలా ఉన్నారు?'],['How much does this cost?','దీని ధర ఎంత?'],['Where is the bus stop?','బస్ స్టాప్ ఎక్కడ ఉంది?'],['Please help me.','దయచేసి నాకు సహాయం చేయండి.'],['I will call you later.','నేను మీకు తర్వాత ఫోన్ చేస్తాను.'],['Please speak slowly.','దయచేసి నెమ్మదిగా మాట్లాడండి.']],
+hi:[['आप कैसे हैं?','మీరు ఎలా ఉన్నారు?'],['यह कितने का है?','ఇది ఎంత?'],['बस स्टॉप कहाँ है?','బస్ స్టాప్ ఎక్కడ ఉంది?'],['कृपया मेरी मदद कीजिए।','దయచేసి నాకు సహాయం చేయండి.'],['मैं आपको बाद में फ़ोन करूँगा।','నేను మీకు తర్వాత ఫోన్ చేస్తాను.'],['कृपया धीरे बोलिए।','దయచేసి నెమ్మదిగా మాట్లాడండి.']]};
+let dir='en',out='',hist=[],ctl=0,seq=0,speaking=false;
+try{const s=JSON.parse(localStorage.getItem(KEY))||{};if(L[s.dir])dir=s.dir;if(Array.isArray(s.hist))hist=s.hist.filter(h=>h&&L[h.d]&&typeof h.s==='string'&&typeof h.t==='string')}catch{}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify({dir,hist}))}catch{}};
+const msg=t=>$('msg').textContent=t||'';
+const item=(s,t,d)=>{const li=document.createElement('li'),b=document.createElement('button'),x=document.createElement('span'),y=document.createElement('b');x.textContent=s;y.textContent=t;b.append(x,y);b.onclick=()=>{stop();setDir(d);$('src').value=s;show(t);msg();scrollTo({top:0})};li.append(b);return li};
+const show=t=>{out=t;$('out').textContent=t;$('copy').disabled=$('say').disabled=!t};
+const drawHist=()=>{$('hist').hidden=!hist.length;$('hl').replaceChildren(...hist.map(h=>item(h.s,h.t,h.d)))};
+const setDir=d=>{dir=d;for(const b of document.querySelectorAll('[data-d]'))b.setAttribute('aria-pressed',b.dataset.d===d);
+$('srclab').textContent=L[d].n;$('src').placeholder=L[d].p;$('src').lang=d;$('phr').replaceChildren(...P[d].map(p=>item(p[0],p[1],d)));save()};
+const stop=()=>{ctl=0;$('go').textContent='అనువదించు';if(speaking)App.hush()};
+const ERR={offline:'మొదటిసారి భాషా ఫైళ్ల డౌన్‌లోడ్‌కు ఇంటర్నెట్ కావాలి. కనెక్ట్ చేసి మళ్లీ ప్రయత్నించండి.',download:'భాషా ఫైళ్లు డౌన్‌లోడ్ కాలేదు. ఇంటర్నెట్, ఫోన్‌లో ఖాళీ స్థలం చూసుకుని మళ్లీ ప్రయత్నించండి.',translate:'అనువాదం కాలేదు. మళ్లీ ప్రయత్నించండి.'};
+let job=null;
+const end=()=>{ctl=0;$('go').textContent='అనువదించు'};
+const go=()=>{
+ if(ctl){stop();msg('ఆపేశాం.');return}
+ const s=$('src').value.trim();if(!s){msg('ముందు అనువదించాల్సిన వాక్యం రాయండి.');$('src').focus();return}
+ stop();ctl=++seq;job={d:dir,s};show('');msg('అనువదిస్తున్నాం…');$('go').textContent='ఆపు';$('src').blur();App.translate(ctl,dir,s);
+};
+window.onDownload=id=>{if(id===ctl)msg('మొదటిసారి భాషా ఫైళ్లు డౌన్‌లోడ్ అవుతున్నాయి. కొన్ని నిమిషాలు పట్టవచ్చు…')};
+window.onFail=(id,why)=>{if(id===ctl){end();msg(ERR[why]||ERR.translate)}};
+window.onResult=(id,t)=>{if(id!==ctl)return;end();show(t);msg();hist=[{...job,t},...hist.filter(h=>h.d!==job.d||h.s!==job.s)].slice(0,20);save();drawHist()};
+window.onSpeech=st=>{speaking=st==='speaking';$('say').textContent=speaking?'ఆపు':'వినండి';if(st==='missing')msg('ఫోన్‌లో తెలుగు వాయిస్ లేదు. Settings లో Text-to-speech తెరిచి తెలుగు వాయిస్ ఇన్‌స్టాల్ చేయండి.');if(st==='error')msg('వినిపించలేకపోయాం. మళ్లీ ప్రయత్నించండి.')};
+window.onHeard=t=>{if(!t){msg('ఈ ఫోన్‌లో మాటలు గుర్తించే యాప్ లేదు. టైప్ చేయండి.');return}const b=$('src').value.trim();$('src').value=((b?b+' ':'')+t).slice(0,5000);go()};
+$('go').onclick=go;
+$('src').onkeydown=e=>{if(e.key==='Enter'&&(e.ctrlKey||e.metaKey)&&!ctl)go()};
+$('src').oninput=()=>{if(ctl)stop();if(out)show('');msg()};
+$('clear').onclick=()=>{stop();$('src').value='';show('');msg();$('src').focus()};
+$('wipe').onclick=()=>{hist=[];save();drawHist()};
+for(const b of document.querySelectorAll('[data-d]'))b.onclick=()=>{if(b.dataset.d===dir)return;stop();setDir(b.dataset.d);$('src').value='';show('');msg()};
+$('copy').onclick=()=>{App.copy(out);msg('కాపీ అయింది.')};
+$('say').onclick=()=>speaking?App.hush():App.speak(out);
+$('mic').onclick=()=>{stop();show('');msg();App.listen(dir)};
+setDir(dir);drawHist();$('src').value=P[dir][0][0];show(P[dir][0][1]);
+}
+</script></body></html>

@@ -1,0 +1,19 @@
+plugins { id 'com.android.application' }
+android {
+    namespace 'com.venuguntha.teluguanuvadam'
+    compileSdk 34
+    defaultConfig {
+        applicationId 'com.venuguntha.teluguanuvadam'
+        minSdk 23
+        targetSdk 34
+        versionCode 1
+        versionName '1.0'
+        ndk { abiFilters 'arm64-v8a', 'armeabi-v7a' }
+    }
+    buildTypes {
+        // Signed with the local debug key: fine for installing by hand, not for the Play Store.
+        release { signingConfig signingConfigs.debug }
+    }
+    compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
+}
+dependencies { implementation 'com.google.mlkit:translate:17.0.3' }
